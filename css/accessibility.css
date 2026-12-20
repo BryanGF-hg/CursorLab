@@ -1,0 +1,80 @@
+
+/*
+ * Cursor Lab
+ * accessibility.css
+ */
+
+/* Foco visible */
+:focus-visible {
+    outline: 3px solid var(--color-orange);
+    outline-offset: 3px;
+}
+
+/* Los elementos seleccionados no dependen únicamente del color */
+.cursor-card.is-selected {
+    outline: 2px solid var(--color-tea-dark);
+    outline-offset: 2px;
+}
+
+.accessibility-status {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Áreas táctiles */
+.button,
+.icon-button,
+.cursor-card-preview {
+    min-height: 44px;
+}
+
+/* Contraste y selección */
+::selection {
+    background: var(--color-mint);
+    color: #20352C;
+}
+
+/* Alto contraste de Windows */
+@media (forced-colors: active) {
+    *,
+    *::before,
+    *::after {
+        forced-color-adjust: auto;
+    }
+
+    .button,
+    .cursor-card,
+    .notice,
+    .accessibility-result,
+    .guide-card {
+        border: 1px solid CanvasText;
+    }
+
+    .button-primary {
+        border: 2px solid ButtonText;
+    }
+
+    :focus-visible {
+        outline: 3px solid Highlight;
+        outline-offset: 3px;
+    }
+
+    .cursor-card.is-selected {
+        outline: 3px solid Highlight;
+    }
+}
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .cursor-card,
+    .button,
+    .icon-button,
+    body {
+        transition: none;
+    }
+}
+

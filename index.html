@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cursor Lab: explora, prueba y comprende los cursores CSS y sus equivalencias en Windows.">
+  <meta name="theme-color" content="#F6F4EF">
+  <title>Cursor Lab — Cursor Explorer</title>
+  <link rel="icon" href="assets/images/favicon.webp" type="image/webp">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#home" aria-label="Cursor Lab - Inicio">
+        <span class="brand-mark" aria-hidden="true">CL</span>
+        <span class="brand-name">Cursor<span>Lab</span></span>
+      </a>
+      <nav class="main-navigation" aria-label="Navegación principal">
+        <a href="#catalog" data-i18n="navigation.catalog">Catálogo</a>
+        <a href="#windows" data-i18n="navigation.windows">Windows</a>
+      </nav>
+      <div class="header-controls">
+        <!-- Idioma -->
+        <div class="control-group">
+          <label for="language-select" data-i18n="settings.language">
+            Idioma
+          </label>
+          <select id="language-select" name="language">
+            <option value="es">ES</option>
+            <option value="en">EN</option>
+            <option value="ca">CA</option>
+          </select>
+        </div>
+        <!-- Tema -->
+        <button type="button" id="theme-toggle" class="icon-button" aria-label="Cambiar tema" aria-pressed="false" data-i18n-aria-label="settings.toggleTheme">
+          <span aria-hidden="true" class="theme-icon">◐</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content">
+    <!-- CATÁLOGO CSS -->
+    <section id="catalog" class="section catalog-section">
+      <div class="section-heading">
+        <div>
+          <h2 data-i18n="catalog.title">
+            Catálogo de cursores
+          </h2>
+          <p data-i18n="catalog.description">
+            Selecciona un cursor y pasa el ratón por encima
+            para comprobar su comportamiento.
+          </p>
+        </div>
+        <span id="cursor-count" class="result-count" aria-live="polite">
+          35 cursores
+        </span>
+      </div>
+      <!-- BUSCADOR Y FILTROS -->
+      <div class="catalog-toolbar">
+        <div class="search-field">
+          <label for="cursor-search" data-i18n="catalog.search">
+            Buscar cursor
+          </label>
+          <input type="search" id="cursor-search" name="cursor-search" placeholder="Ej. pointer, wait, text..." data-i18n-placeholder="catalog.searchPlaceholder" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="cursor-category" data-i18n="catalog.category">
+            Categoría
+          </label>
+          <select id="cursor-category">
+            <option value="all" data-i18n="catalog.allCategories">
+              Todas las categorías
+            </option>
+            <option value="general">General</option>
+            <option value="selection">Selección</option>
+            <option value="navigation">Navegación</option>
+            <option value="drag">Arrastrar</option>
+            <option value="resize">Redimensionar</option>
+            <option value="status">Estado</option>
+            <option value="zoom">Zoom</option>
+          </select>
+        </div>
+        <button type="button" id="clear-filters" class="button button-secondary" data-i18n="catalog.clearFilters">
+          Limpiar filtros
+        </button>
+      </div>
+      <!-- RESULTADOS -->
+      <div id="cursor-grid" class="cursor-grid" aria-label="Lista de cursores CSS" aria-live="polite">
+        <!-- Generado por cursor-utils.js y app.js -->
+      </div>
+      <p id="catalog-empty" class="empty-state" hidden data-i18n="catalog.empty">
+        No se encontraron cursores.
+      </p>
+      <!-- DETALLES DEL CURSOR -->
+      <section id="cursor-details" class="cursor-details" aria-labelledby="cursor-details-title">
+        <div class="details-heading">
+          <h3 id="cursor-details-title" data-i18n="catalog.detailsTitle">
+            Detalles del cursor
+          </h3>
+          <span id="selected-cursor-name">default</span>
+        </div>
+        <div class="cursor-preview-area">
+          <div id="cursor-preview" class="cursor-preview">
+            <span data-i18n="catalog.previewInstruction">
+              Pasa el ratón por esta zona
+            </span>
+          </div>
+        </div>
+        <div class="cursor-information">
+          <div>
+            <span data-i18n="catalog.cssValue">Valor CSS</span>
+            <code id="selected-cursor-css">cursor: default;</code>
+          </div>
+          <div>
+            <span data-i18n="catalog.descriptionLabel">Descripción</span>
+            <p id="selected-cursor-description">
+              Cursor predeterminado del navegador.
+            </p>
+          </div>
+          <div>
+            <span data-i18n="catalog.supportLabel">Compatibilidad</span>
+            <span id="selected-cursor-support">Pendiente</span>
+          </div>
+        </div>
+        <button type="button" id="copy-cursor-css" class="button button-primary" data-i18n="catalog.copyCSS">
+          Copiar CSS
+        </button>
+        <p id="copy-feedback" role="status" aria-live="polite">
+        </p>
+      </section>
+    </section>
+    <!-- WINDOWS -->
+    <section id="windows" class="section windows-section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow" data-i18n="windows.eyebrow">
+            WINDOWS POINTER SCHEME
+          </p>
+          <h2 data-i18n="windows.title">
+            Equivalencias de Windows
+          </h2>
+          <p data-i18n="windows.description">
+            Explora los tipos de puntero habituales de Windows
+            y sus equivalencias aproximadas en CSS.
+          </p>
+        </div>
+      </div>
+      <div class="notice notice-info" role="note">
+        <strong data-i18n="windows.noticeTitle">
+          Simulación visual
+        </strong>
+        <p data-i18n="windows.noticeDescription">
+          Esta herramienta permite visualizar equivalencias,
+          pero una página web no puede modificar el esquema
+          de punteros global del sistema operativo.
+        </p>
+      </div>
+      <div class="windows-layout">
+        <div class="windows-cursor-list">
+          <label for="windows-cursor-select" data-i18n="windows.selectLabel">
+            Seleccionar tipo de puntero
+          </label>
+          <select id="windows-cursor-select">
+            <option value="normal">Normal Select</option>
+            <option value="help">Help Select</option>
+            <option value="working">Working in Background</option>
+            <option value="busy">Busy</option>
+            <option value="precision">Precision Select</option>
+            <option value="text">Text Select</option>
+            <option value="handwriting">Handwriting</option>
+            <option value="unavailable">Unavailable</option>
+            <option value="vertical">Vertical Resize</option>
+            <option value="horizontal">Horizontal Resize</option>
+            <option value="move">Move</option>
+            <option value="alternate">Alternate Select</option>
+            <option value="link">Link Select</option>
+          </select>
+          <div id="windows-cursor-description" class="windows-description">
+            Selecciona un tipo de puntero para consultar su descripción.
+          </div>
+          <div class="windows-equivalence">
+            <span data-i18n="windows.cssEquivalent">
+              Equivalencia CSS
+            </span>
+            <code id="windows-css-value">cursor: default;</code>
+          </div>
+        </div>
+        <div class="windows-preview">
+          <h3 data-i18n="windows.previewTitle">
+            Área de prueba
+          </h3>
+          <div id="windows-preview-area" class="windows-preview-area">
+            <span data-i18n="windows.previewInstruction">
+              Mueve el puntero por esta zona
+            </span>
+          </div>
+        </div>
+      </div>
+      <!-- CARGA DE CURSORES -->
+      <div class="custom-cursor-section">
+        <h3 data-i18n="windows.customTitle">
+          Probar un cursor personalizado
+        </h3>
+        <p data-i18n="windows.customDescription">
+          Carga archivos de cursor para probar su visualización
+          en el navegador cuando exista compatibilidad.
+        </p>
+        <label for="custom-cursor-file">
+          Archivo de cursor (.cur / .ani)
+        </label>
+        <input type="file" id="custom-cursor-file" accept=".cur,.ani">
+        <button type="button" id="clear-custom-cursor" class="button button-secondary" data-i18n="windows.clearCustom">
+          Eliminar cursor personalizado
+        </button>
+        <div id="custom-cursor-preview" class="custom-cursor-preview">
+          <span data-i18n="windows.customPreview">
+            Zona de prueba del cursor personalizado
+          </span>
+        </div>
+        <p id="custom-cursor-feedback" role="status" aria-live="polite">
+        </p>
+        <p class="helper-text" data-i18n="windows.fileWarning">
+          La compatibilidad con archivos ANI depende del navegador.
+          La carga no instala ni modifica cursores del sistema.
+        </p>
+      </div>
+    </section>
+  </main>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">Cursor<span>Lab</span></span>
+        <p data-i18n="footer.description">
+          Una herramienta para explorar y comprender los cursores.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#catalog" data-i18n="navigation.catalog">Catálogo</a>
+        <a href="#windows" data-i18n="navigation.windows">Windows</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

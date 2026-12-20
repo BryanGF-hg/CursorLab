@@ -1,0 +1,18 @@
+
+flowchart TD
+    HTML["index.html"] --> APP["app.js"]
+    APP --> CU["cursor-utils.js"]
+    APP --> AC["accessibility.js"]
+
+    CU --> CAT["Catálogo CSS"]
+    CU --> WIN["Equivalencias Windows"]
+    CU --> FILE["Cursores personalizados"]
+
+    APP --> THEME["Tema claro / oscuro"]
+    APP --> LANG["Idiomas ES / EN / CA"]
+    APP --> EVENTS["Eventos e interfaz"]
+
+    AC --> WCAG["Comprobaciones WCAG"]
+    AC --> CONTRAST["Contraste"]
+    AC --> REPORT["Informe JSON"]
+

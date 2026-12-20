@@ -1,0 +1,109 @@
+
+/*
+ * Cursor Lab
+ * variables.css
+ */
+
+/* Tipografía local */
+@font-face {
+    font-family: "Victor Mono";
+    src: url("../assets/fonts/VictorMono.ttf") format("truetype");
+    font-style: normal;
+    font-weight: 100 700;
+    font-display: swap;
+}
+
+:root {
+    /* Marca */
+    --color-mint: #A8E6CF;
+    --color-tea: #3E7C6B;
+    --color-tea-dark: #2C5A4E;
+    --color-orange: #FF8A3D;
+    --color-yellow: #F2C14E;
+
+    /* Tipografía */
+    --font-family: "Victor Mono", "DejaVu Sans Mono", monospace;
+    --font-size-xs: 0.72rem;
+    --font-size-sm: 0.82rem;
+    --font-size-base: 0.9rem;
+    --font-size-md: 1rem;
+    --font-size-lg: 1.25rem;
+    --font-size-xl: 1.8rem;
+    --font-size-2xl: clamp(2rem, 5vw, 3.6rem);
+
+    /* Espaciado */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+
+    /* Geometría */
+    --border-width: 2px;
+    --radius: 4px;
+    --container-width: 1180px;
+    --header-height: 76px;
+
+    /* Transiciones */
+    --transition-fast: 140ms ease;
+    --transition-normal: 220ms ease;
+
+    /* Tema claro */
+    --color-background: #F6F4EF;
+    --color-surface: #FFFFFF;
+    --color-surface-alt: #EEECE5;
+    --color-ink: #2A2E2B;
+    --color-muted: #59635D;
+    --color-border: #B8C2BB;
+    --color-primary: #2C5A4E;
+    --color-primary-hover: #3E7C6B;
+    --color-primary-contrast: #FFFFFF;
+    --color-accent: #FF8A3D;
+    --color-highlight: #F2C14E;
+
+    --color-success: #236747;
+    --color-warning: #805000;
+    --color-danger: #A52D2D;
+    --color-info: #245A77;
+
+    --shadow-card: 0 3px 12px rgb(42 46 43 / 6%);
+    --shadow-header: 0 2px 8px rgb(42 46 43 / 5%);
+}
+
+/* Tema oscuro */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+
+    --color-background: #202923;
+    --color-surface: #29352E;
+    --color-surface-alt: #34443A;
+    --color-ink: #E8EEE9;
+    --color-muted: #C0CCC3;
+    --color-border: #64766A;
+    --color-primary: #A8E6CF;
+    --color-primary-hover: #C1F1DC;
+    --color-primary-contrast: #20352C;
+    --color-accent: #FF9B5E;
+    --color-highlight: #F2C14E;
+
+    --color-success: #9BDDB5;
+    --color-warning: #F2C14E;
+    --color-danger: #FF9999;
+    --color-info: #9ACBE8;
+
+    --shadow-card: 0 3px 12px rgb(0 0 0 / 16%);
+    --shadow-header: 0 2px 8px rgb(0 0 0 / 18%);
+}
+
+/* Color de controles nativos */
+:root {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
